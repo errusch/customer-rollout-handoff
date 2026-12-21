@@ -53,3 +53,9 @@ After the rule update, synthetic Salesforce Case 00001029 produced parent KAN-10
 The review-routing rule now also requires at least one Done subtask whose summary matches `Billing` and at least one whose summary matches `UAT`, using Jira text search. This supplements, rather than replaces, the all-Done, minimum-count, DEMO parent and parent-status checks above. Text matching is not a role or evidence validator.
 
 In a synthetic check, KAN-12 (UAT) and then KAN-11 (Billing) were manually moved to Done under KAN-10. The first audit run stopped after four steps; the second recorded KAN-10 transitioning to In Review. This is a positive-path check only: unrelated-subtask rejection, concurrent transitions and failure recovery were not tested. Done and In Review are queue states, not proof of retest, sponsor approval or invoice release.
+
+## Case correlation in subtask titles: verified creation
+
+The incoming Jira rule now includes the Salesforce case number in both generated subtask summaries, so Billing and UAT work can be identified in a list without opening the parent.
+
+In one synthetic check, Salesforce Case 00001030 created Jira parent KAN-13. Its subtasks panel listed KAN-14 (Billing) and KAN-15 (UAT), and both summaries included case 00001030. This confirms the mapping and parent association for that run only. It does not establish reliable delivery, retry, duplicate prevention or evidence validation; the prompts do not perform a retest, approve a decision or release an invoice.
