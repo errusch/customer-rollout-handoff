@@ -9,3 +9,11 @@ On December 21, 2026, synthetic Case 00001028 (Madison billing crosswalk retest)
 ## Operating boundaries
 
 The subtasks are work prompts, not automated release controls. They start unassigned and require a human to record evidence, retest, the hold and the sponsor decision. The demo rule applies this billing template to every `DEMO:` case, so use that prefix only for this synthetic workflow. No status is synchronized back to Salesforce; retry, duplicate prevention, monitoring and production security hardening are not implemented. The local reconciliation and release checks do not send requests or release invoices. Keep secrets and live endpoint URLs out of the repository.
+
+## Review routing: verified synthetic test
+
+A second Jira automation moves a demo parent to **In Review**, not Done or released. It runs when a subtask transitions to Done, branches to its parent, and requires at least two subtasks, all subtasks Done, a parent summary containing `DEMO:`, and a parent in Idea, To Do, or In Progress.
+
+For this test, KAN-9 and KAN-8 were manually marked Done as synthetic test actions, not as evidence of a real retest or decision. After the first transition, the audit showed KAN-7 did not match the related-items condition and did not transition it. After the second, the audit showed eight successful steps and explicitly recorded KAN-7 moving from Idea to In Review. A refreshed parent showed both subtasks Done and In Review.
+
+This is a Jira-local queueing rule. It does not validate evidence, record sponsor approval, release an invoice, or update the Salesforce case. A person must perform and document those decisions. The demo-only prefix and conditions limit the test; production use would need a stronger scope, permissions, monitoring, retry and duplicate handling, and end-to-end acceptance tests.
