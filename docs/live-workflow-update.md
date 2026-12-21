@@ -37,3 +37,6 @@ This is a narrow exception cue, not delivery assurance: it does not retry, preve
 A third Jira rule returns the demo parent from In Review to In Progress when a subtask moves from Done to a non-Done status, provided the parent summary contains `DEMO:`, it has at least two subtasks, and at least one is now non-Done. It is scoped to a parent in In Review; it does not reopen a Done parent or reverse a release.
 
 In the synthetic test, KAN-9 was moved from Done to To Do. The rule audit explicitly recorded KAN-7 moving from In Review to In Progress. KAN-9 was then restored to Done; after asynchronous processing, KAN-7 again showed In Review with both subtasks Done. These status changes test queue behavior only: they are not proof of retest, sponsor approval or invoice release. Rapid or concurrent transitions and production failure modes have not been tested.
+
+
+![Jira audit: KAN-7 returned to In Progress when synthetic KAN-9 was reopened](../evidence/jira-reopen-routing.png)
