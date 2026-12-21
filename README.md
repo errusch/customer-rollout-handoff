@@ -1,10 +1,12 @@
 # Branchline billing cutover
 
-[Live handoff update: UAT and billing subtasks](docs/live-workflow-update.md)
+**What this demonstrates:** billing data reconciliation and root-cause analysis; a Salesforce-to-Jira demo handoff; and guarded routing of UAT and billing work to human review. [Observed run and boundaries](docs/live-workflow-update.md).
 
 **Hold Monday's invoice file.** In this synthetic rollout, Branchline imported all 18 work orders and matched the $11,000 total. Two invoices worth $1,250 would have gone to the wrong customers.
 
 In the isolated demo, a new Salesforce case requested a Green Bay retest. Salesforce Flow sent the request to Jira Automation, which created a task. The link in **KAN-6** opened **case 00001027**. [See the two records and what the test established](evidence/README.md).
+
+A later synthetic case created a parent with UAT and billing subtasks. When both were manually marked Done for the test, Jira moved the parent to In Review. This queues a human decision; it does not approve or release an invoice.
 
 ![Cropped Jira capture showing KAN-6, case 00001027 and the Green Bay retest request](evidence/jira-header.png)
 
