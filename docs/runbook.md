@@ -43,7 +43,7 @@ For this exercise, Billing reconciles every order at each daily close. Support r
 
 ## Operate the demo review queue
 
-The Jira rule `DEMO: create Jira handoff and subtasks` creates the parent and UAT and billing prompts. Assign owners and record evidence manually. When both subtasks are Done, the guarded rule queues an eligible DEMO parent in In Review; it does not validate the evidence or approve or release an invoice. Check the subtasks, evidence and audit, and keep the billing hold until the human decision.
+The Jira rule `DEMO: create Jira handoff and subtasks` creates the parent and UAT and billing prompts. Assign owners and record evidence manually. When all subtasks are Done, the rule requires at least two and a Done summary matching Billing as well as a Done summary matching UAT before queuing an eligible DEMO parent in In Review. It does not validate evidence or approve or release an invoice. Check the subtasks, evidence and audit, and keep the billing hold until the human decision.
 
 If a subtask is reopened while the parent is In Review, the demo rule returns the parent to In Progress. After work is resolved and both subtasks are Done, it can return the parent to review. Check current statuses and the audit after asynchronous processing. The rule does not reopen a Done parent, reverse a release, retry a callout or update Salesforce; report progress to the case owner manually. These transitions were tested with synthetic status changes, not a real retest or approval. See [the observed workflow and boundaries](live-workflow-update.md).
 
