@@ -1,0 +1,15 @@
+# Private verification inputs, local output and unmanaged copies
+/private/
+/out/
+.env
+.env.*
+*.log
+*.har
+*.pem
+*.key
+*.p12
+.sfdx/
+.sf/
+.DS_Store
+__pycache__/
+*.py[cod]
