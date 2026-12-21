@@ -10,6 +10,12 @@ On December 21, 2026, synthetic Case 00001028 (Madison billing crosswalk retest)
 
 ![Jira KAN-7 after the synthetic test, with billing and UAT subtasks marked Done](../evidence/jira-test-subtasks.png)
 
+## Business-context handoff
+
+The synthetic Case 00001031 carried the $11,000 reconciled total, the $1,250 wrong-customer risk and the hold recommendation from the local analysis. That context and a link to the private decision document were entered into the Case manually; the local analysis did not open the Case. After an asynchronous delay, Jira KAN-19 displayed the Case number, text and Salesforce link, with case-tagged Billing KAN-20 and UAT KAN-21 beneath it. Both subtasks were still open.
+
+The Case was High priority, but KAN-19 initially appeared Medium and unassigned. The operator set the parent to High manually. Priority and assignment are not synchronized; reconcile them during triage. This example does not establish delivery guarantees, an actual UAT retest, sponsor approval or invoice release.
+
 ## Operating boundaries
 
 The subtasks are work prompts, not automated release controls. They start unassigned and require a human to record evidence, retest, the hold and the sponsor decision. The demo rule applies this billing template to every `DEMO:` case, so use that prefix only for this synthetic workflow. No status is synchronized back to Salesforce; retry, duplicate prevention, monitoring and production security hardening are not implemented. The local reconciliation and release checks do not send requests or release invoices. Keep secrets and live endpoint URLs out of the repository.
