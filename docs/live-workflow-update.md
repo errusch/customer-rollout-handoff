@@ -66,3 +66,10 @@ In one synthetic check, Salesforce Case 00001030 created Jira parent KAN-13. Its
 Two custom Case fields, Demo Jira Key and Demo Closure Summary, were added to the demo layouts. A rule was drafted to require nonblank values when a DEMO: case is closed, but it is inactive. Syntax was checked; behavior was not tested. In the Lightning edit view, Closed did not appear and the new fields rendered without edit controls; the cause remains unresolved. A temporary Support Settings change was reverted. Do not rely on this prototype as a closure control.
 
 The fields are manual and not synchronized. A presence check would not verify a Jira key, evidence, actual retest, hold or sponsor decision. Before enabling the rule, resolve the edit and closure experience and test negative and positive paths in an isolated environment. Case closure is not invoice release.
+
+
+## Manual readback: one synthetic case
+
+After checking Jira KAN-13 and its KAN-14 Billing and KAN-15 UAT subtasks, an internal note was saved on Salesforce Case 00001030. This is an operator-written snapshot of one creation and parent-association check, not automatic status sync. It does not establish a retest, sponsor approval or invoice release.
+
+![Internal manual readback on synthetic Salesforce case 00001030](../evidence/salesforce-manual-readback.png)
