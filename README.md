@@ -1,5 +1,7 @@
 # Branchline billing cutover
 
+[Live handoff update: UAT and billing subtasks](docs/live-workflow-update.md)
+
 **Hold Monday's invoice file.** In this synthetic rollout, Branchline imported all 18 work orders and matched the $11,000 total. Two invoices worth $1,250 would have gone to the wrong customers.
 
 In the isolated demo, a new Salesforce case requested a Green Bay retest. Salesforce Flow sent the request to Jira Automation, which created a task. The link in **KAN-6** opened **case 00001027**. [See the two records and what the test established](evidence/README.md).
