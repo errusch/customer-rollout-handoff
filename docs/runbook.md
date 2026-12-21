@@ -40,3 +40,9 @@ Billing checks the first draft from each released branch before transmission. Co
 At the first billing close, Implementation walks Support through a failed order and a control. Hand over the approved scope, file revision, case and Jira references, retest evidence, queue totals and any exceptions with owners and due times. Record who accepted coverage and when. Until then, Implementation retains ownership.
 
 For this exercise, Billing reconciles every order at each daily close. Support reviews open cases with Implementation daily until two consecutive closes have no unexplained differences and no unresolved billing blockers. A new discrepancy restarts the count. At day 30, the customer sponsor reviews recurring corrections and the remaining branch plan with Support.
+
+## Operate the demo review queue
+
+The Jira rule `DEMO: create Jira handoff and subtasks` creates the parent and UAT and billing prompts. Assign owners and record evidence manually. When both subtasks are Done, the guarded rule queues an eligible DEMO parent in In Review; it does not validate the evidence or approve or release an invoice. Check the subtasks, evidence and audit, and keep the billing hold until the human decision.
+
+If a subtask is reopened while the parent is In Review, the demo rule returns the parent to In Progress. After work is resolved and both subtasks are Done, it can return the parent to review. Check current statuses and the audit after asynchronous processing. The rule does not reopen a Done parent, reverse a release, retry a callout or update Salesforce; report progress to the case owner manually. These transitions were tested with synthetic status changes, not a real retest or approval. See [the observed workflow and boundaries](live-workflow-update.md).
