@@ -74,3 +74,9 @@ The fields are manual and not synchronized. A presence check would not verify a 
 After checking Jira KAN-13 and its KAN-14 Billing and KAN-15 UAT subtasks, an internal note was saved on Salesforce Case 00001030. This is an operator-written snapshot of one creation and parent-association check, not automatic status sync. It does not establish a retest, sponsor approval or invoice release.
 
 ![Internal manual readback on synthetic Salesforce case 00001030](../evidence/salesforce-manual-readback.png)
+
+## Review routing: unrelated-work negative check
+
+On December 21, 2026, synthetic parent KAN-16 had two unrelated subtasks, KAN-17 and KAN-18, manually moved to Done. After both were done, Jira showed 100% subtasks Done but the parent remained Idea. The second rule run reached the named-work checks; its audit reported that KAN-16 did not match the first Billing subtask condition, and no transition action appeared in that run. This is one negative check, not a test of the UAT guard in isolation, concurrent transitions or failure recovery.
+
+The rule uses text matches in subtask summaries; those labels are not proof that billing work or a retest occurred. In Review is a queue state, not sponsor approval or invoice release.
