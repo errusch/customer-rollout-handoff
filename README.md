@@ -27,6 +27,7 @@ Reordering the customer file would just move the error to another branch. I chan
 
 | Start here | What to check |
 | --- | --- |
+| [Saved billing review](evidence/replay/review.md) | See the generated hold/review decisions and two wrong-account rows. |
 | [Three-minute walkthrough](docs/demo.md) | Trace WO-1051 from Dispatch through the retest request. |
 | [Monday's decision](docs/cutover.md) | Compare delaying all three branches with moving Appleton's six jobs separately. |
 | [Architecture](docs/architecture.md) and [setup](docs/setup.md) | Follow the actual creation path. Inspect the Flow inputs and Jira field templates. |
