@@ -6,6 +6,9 @@ Use this procedure for synthetic cases in the isolated demo. The billing steps d
 
 The `DEMO Case to Jira Handoff` flow asks Jira to create an item. Later changes do not sync. Support keeps the customer informed through the Salesforce case while the delivery lead assigns and tracks work in Jira.
 
+In the demo org, the private Cases list **DEMO cases - verify Jira handoff** shows My cases whose Subject starts with `DEMO:`. It displayed five synthetic cases, 00001026–00001030. This is a starting queue, not delivery monitoring: it omits other owners, may include cases from before activation or later edits, and does not establish that Jira received anything. Verify each pair below.
+
+
 1. Record the case number as text, the subject and the creation time with its time zone. Check that the case was new and the subject started with `DEMO:`. Editing an existing case is outside the intended trigger.
 2. Find the case number in Jira. Compare the full subject and the requested action. Check the link destination against the approved demo site before opening it. Confirm that the record you reach has the original case number and subject.
 3. Record the Jira key, link check, owner and next update time in the private case notes. Keep endpoint values, credentials and raw logs out of the ticket and repository.
