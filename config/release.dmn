@@ -1,0 +1,34 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<definitions xmlns="https://www.omg.org/spec/DMN/20191111/MODEL/"
+             id="Branchline" name="Branchline billing" namespace="urn:branchline:cutover">
+  <decision id="billingReview" name="Can the sponsor review this invoice batch?">
+    <decisionTable id="reviewTable" hitPolicy="UNIQUE">
+      <input id="accounts" label="Tickets match">
+        <inputExpression id="accountsExpr" typeRef="boolean"><text>accountsMatch</text></inputExpression>
+      </input>
+      <input id="routes" label="Both queues reconcile">
+        <inputExpression id="routesExpr" typeRef="boolean"><text>routesMatch</text></inputExpression>
+      </input>
+      <input id="retest" label="Current acceptance evidence">
+        <inputExpression id="retestExpr" typeRef="boolean"><text>retestCurrent</text></inputExpression>
+      </input>
+      <output id="recommendation" label="Recommendation" typeRef="string"/>
+      <rule id="wrongRecipient">
+        <inputEntry><text>false</text></inputEntry><inputEntry><text>-</text></inputEntry><inputEntry><text>-</text></inputEntry>
+        <outputEntry><text>"HOLD"</text></outputEntry>
+      </rule>
+      <rule id="unsafeRouting">
+        <inputEntry><text>true</text></inputEntry><inputEntry><text>false</text></inputEntry><inputEntry><text>-</text></inputEntry>
+        <outputEntry><text>"HOLD"</text></outputEntry>
+      </rule>
+      <rule id="awaitingRetest">
+        <inputEntry><text>true</text></inputEntry><inputEntry><text>true</text></inputEntry><inputEntry><text>false</text></inputEntry>
+        <outputEntry><text>"HOLD"</text></outputEntry>
+      </rule>
+      <rule id="sponsorReview">
+        <inputEntry><text>true</text></inputEntry><inputEntry><text>true</text></inputEntry><inputEntry><text>true</text></inputEntry>
+        <outputEntry><text>"READY FOR REVIEW"</text></outputEntry>
+      </rule>
+    </decisionTable>
+  </decision>
+</definitions>

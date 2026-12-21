@@ -1,0 +1,6 @@
+{
+  "caseNumber": "00001027",
+  "subject": "DEMO: Retest Green Bay customer crosswalk",
+  "description": "Synthetic UAT handoff: retest the corrected Green Bay customer crosswalk. Compare the imported account to the signed work ticket and hold billing until the mapping is verified.",
+  "caseUrl": "https://example.invalid/lightning/r/Case/500000000001027/view"
+}

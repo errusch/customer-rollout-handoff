@@ -1,0 +1,7 @@
+[
+  {
+    "key": "KAN-6",
+    "summary": "Salesforce case 00001027: DEMO: Retest Green Bay customer crosswalk",
+    "description": "Synthetic demo. Salesforce case: https://example.invalid/lightning/r/Case/500000000001027/view\nSynthetic UAT handoff: retest the corrected Green Bay customer crosswalk. Compare the imported account to the signed work ticket and hold billing until the mapping is verified.\nTriage the issue and record evidence, remediation and retest before recommending release."
+  }
+]

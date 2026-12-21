@@ -1,0 +1,27 @@
+{
+  "flow": {
+    "label": "DEMO Case to Jira Handoff",
+    "apiName": "DEMO_Case_to_Jira_Handoff",
+    "object": "Case",
+    "event": "create",
+    "subjectPrefix": "DEMO:",
+    "path": "asynchronous after save",
+    "assignment": "Build_Jira_Payload",
+    "method": "POST",
+    "contentType": "application/json",
+    "body": {
+      "caseNumber": "$Record.CaseNumber",
+      "subject": "$Record.Subject",
+      "description": "$Record.Description",
+      "caseUrl": "caseRecordUrl"
+    }
+  },
+  "jira": {
+    "project": "KAN",
+    "trigger": "Incoming webhook",
+    "action": "Create work item",
+    "type": "Task",
+    "summary": "Salesforce case {{webhookData.caseNumber}}: {{webhookData.subject}}",
+    "description": "Synthetic demo. Salesforce case: {{webhookData.caseUrl}}\n{{webhookData.description}}\nTriage the issue and record evidence, remediation and retest before recommending release."
+  }
+}

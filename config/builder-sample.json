@@ -1,0 +1,6 @@
+{
+  "caseNumber": "00000000",
+  "subject": "DEMO: TEST PAYLOAD for request schema only",
+  "description": "Synthetic schema example. Do not count this as a case handoff.",
+  "caseUrl": "https://example.invalid/lightning/r/Case/500000000000000/view"
+}

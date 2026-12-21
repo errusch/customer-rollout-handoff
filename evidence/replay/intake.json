@@ -1,0 +1,4 @@
+{
+  "Subject": "DEMO: Branchline billing retest",
+  "Description": "Synthetic UAT. WO-1048 (MAD, $845.00) expects BA-711, got BA-310. WO-1051 (GB, $405.00) expects BA-624, got BA-405. Match branch and local ID. Check all 18 drafts against signed tickets before release."
+}

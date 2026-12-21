@@ -1,0 +1,5 @@
+stage,revision,selected,cents,errors,exposure,queues,current,decision,rule
+First import,v1,18,1100000,2,125000,True,False,HOLD,wrongRecipient
+Appleton only,v1,6,405000,0,0,True,False,HOLD,awaitingRetest
+Corrected import,v2,18,1100000,0,0,True,False,HOLD,awaitingRetest
+Billing retest,v2,18,1100000,0,0,True,True,READY FOR REVIEW,sponsorReview

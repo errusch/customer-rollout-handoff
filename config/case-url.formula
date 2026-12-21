@@ -1,0 +1,1 @@
+{!LightningOrigin} & "/lightning/r/Case/" & {!$Record.Id} & "/view"

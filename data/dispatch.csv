@@ -1,0 +1,19 @@
+order_id,branch,local_id,cents,service
+WO-1048,MAD,1042,84500,Compressor replacement
+WO-1051,GB,1088,40500,Condensate pump repair
+WO-1046,APP,2001,36000,Exhaust fan repair
+WO-1047,GB,1042,62500,Cooler maintenance
+WO-1049,MAD,1088,51000,Thermostat replacement
+WO-1050,GB,1163,72000,Oven fan replacement
+WO-1052,MAD,1164,45500,Duct inspection
+WO-1053,APP,2010,98000,Boiler service
+WO-1054,GB,1260,32000,Seasonal tune-up
+WO-1055,MAD,1253,56000,Heater repair
+WO-1056,APP,2017,74000,Refrigerant leak repair
+WO-1057,GB,1206,89500,Air handler service
+WO-1058,MAD,1320,39000,Filter replacement
+WO-1059,APP,2087,44000,Walk-in cooler service
+WO-1060,GB,1285,65000,Furnace repair
+WO-1061,MAD,1490,57500,Dust collector inspection
+WO-1062,APP,2089,125000,Chiller repair
+WO-1063,APP,2095,28000,Vent cleaning

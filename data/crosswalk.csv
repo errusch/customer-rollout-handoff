@@ -1,0 +1,19 @@
+source_row,branch,local_id,account,name
+1,GB,1042,BA-310,Northline Foods
+2,MAD,1088,BA-405,Monroe Market
+3,MAD,1042,BA-711,Lakeside Dental
+4,GB,1088,BA-624,Fox River Studio
+5,APP,2001,BA-132,Clover Print Co.
+6,GB,1163,BA-476,Westhill Bakery
+7,MAD,1164,BA-549,Parkway Fitness
+8,APP,2010,BA-807,Maple Street Inn
+9,GB,1260,BA-218,Elmwood Books
+10,MAD,1253,BA-365,Birch Auto Care
+11,APP,2017,BA-941,Sunset Kitchens
+12,GB,1206,BA-853,Lincoln Square
+13,MAD,1320,BA-328,Harbor Hardware
+14,APP,2087,BA-691,Hilltop Floral
+15,GB,1285,BA-251,Linden Lodge
+16,MAD,1490,BA-483,Spruce Cabinetry
+17,APP,2089,BA-167,Bayview Plastics
+18,APP,2095,BA-532,Vista Coffee
