@@ -7,6 +7,13 @@
 In the isolated demo, a new Salesforce case requested a Green Bay retest. Salesforce Flow sent the request to Jira Automation, which created a task. The link in **KAN-6** opened **case 00001027**. [See the two records and what the test established](evidence/README.md).
 
 A later synthetic case created a parent with UAT and billing subtasks. When both were manually marked Done for the test, Jira moved the parent to In Review. This queues a human decision; it does not approve or release an invoice. When the UAT subtask was reopened in the test, a guarded rule returned the parent to In Progress; restoring it to Done returned the parent to review.
+## Workflow at a glance
+
+| Work | Demonstrated path | Human boundary |
+| --- | --- | --- |
+| Handoff | New DEMO Case → Jira parent and Billing/UAT subtasks → guarded review. A reopened subtask can return the parent to In Progress. | Verify evidence and report status back manually. |
+| Billing | Local draft-to-signed-ticket comparison → HOLD or ready for sponsor review. | Billing verifies routing; the sponsor decides. No invoice is released. |
+
 
 ![Cropped Jira capture showing KAN-6, case 00001027 and the Green Bay retest request](evidence/jira-header.png)
 
