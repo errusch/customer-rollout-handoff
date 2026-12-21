@@ -17,3 +17,9 @@ A second Jira automation moves a demo parent to **In Review**, not Done or relea
 For this test, KAN-9 and KAN-8 were manually marked Done as synthetic test actions, not as evidence of a real retest or decision. After the first transition, the audit showed KAN-7 did not match the related-items condition and did not transition it. After the second, the audit showed eight successful steps and explicitly recorded KAN-7 moving from Idea to In Review. A refreshed parent showed both subtasks Done and In Review.
 
 This is a Jira-local queueing rule. It does not validate evidence, record sponsor approval, release an invoice, or update the Salesforce case. A person must perform and document those decisions. The demo-only prefix and conditions limit the test; production use would need a stronger scope, permissions, monitoring, retry and duplicate handling, and end-to-end acceptance tests.
+
+## Callout fault path: configured, not yet verified
+
+The active Salesforce Flow version 2 adds a fault connector from the Jira callout to a Create Records element. It is configured to create a high-priority, Not Started Task related to the triggering Case and assigned to its owner, prompting investigation of the handoff failure. This configuration has not been exercised with a forced callout fault, so Task creation and assignment remain unverified.
+
+This is a narrow exception cue, not delivery assurance: it does not retry, prevent duplicates, or detect a Jira automation failure after the webhook has been acknowledged. Before relying on it, test the fault path and owner assignment (including queue-owned cases), and add end-to-end reconciliation and monitoring.
