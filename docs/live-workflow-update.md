@@ -59,3 +59,10 @@ In a synthetic check, KAN-12 (UAT) and then KAN-11 (Billing) were manually moved
 The incoming Jira rule now includes the Salesforce case number in both generated subtask summaries, so Billing and UAT work can be identified in a list without opening the parent.
 
 In one synthetic check, Salesforce Case 00001030 created Jira parent KAN-13. Its subtasks panel listed KAN-14 (Billing) and KAN-15 (UAT), and both summaries included case 00001030. This confirms the mapping and parent association for that run only. It does not establish reliable delivery, retry, duplicate prevention or evidence validation; the prompts do not perform a retest, approve a decision or release an invoice.
+
+
+## Salesforce closure-context prototype: inactive
+
+Two custom Case fields, Demo Jira Key and Demo Closure Summary, were added to the demo layouts. A rule was drafted to require nonblank values when a DEMO: case is closed, but it is inactive. Syntax was checked; behavior was not tested. In the Lightning edit view, Closed did not appear and the new fields rendered without edit controls; the cause remains unresolved. A temporary Support Settings change was reverted. Do not rely on this prototype as a closure control.
+
+The fields are manual and not synchronized. A presence check would not verify a Jira key, evidence, actual retest, hold or sponsor decision. Before enabling the rule, resolve the edit and closure experience and test negative and positive paths in an isolated environment. Case closure is not invoice release.
