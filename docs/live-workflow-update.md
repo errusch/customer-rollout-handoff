@@ -60,6 +60,7 @@ The incoming Jira rule now includes the Salesforce case number in both generated
 
 In one synthetic check, Salesforce Case 00001030 created Jira parent KAN-13. Its subtasks panel listed KAN-14 (Billing) and KAN-15 (UAT), and both summaries included case 00001030. This confirms the mapping and parent association for that run only. It does not establish reliable delivery, retry, duplicate prevention or evidence validation; the prompts do not perform a retest, approve a decision or release an invoice.
 
+![KAN-13 subtasks KAN-14 and KAN-15, with case 00001030 in both titles](../evidence/jira-case-tagged-subtasks.png)
 
 ## Salesforce closure-context prototype: inactive
 
