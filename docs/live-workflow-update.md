@@ -46,3 +46,10 @@ In the synthetic test, KAN-9 was moved from Done to To Do. The rule audit explic
 The incoming Jira rule now gives the Billing subtask a prompt to keep affected billing on hold and record the scope, hold owner, sponsor decision, date and evidence before marking it Done. It states that review is not approval or invoice release. The UAT subtask asks for a branch-qualified comparison against the signed ticket, evidence and pass/fail, with billing held until retest and approval.
 
 After the rule update, synthetic Salesforce Case 00001029 produced parent KAN-10 with Billing KAN-11 and UAT KAN-12 beneath it. Both generated descriptions and their parent association were visible in Jira. This was a creation-path check only: the prompts do not enforce evidence, perform a retest, approve a decision or release an invoice. The items remained unfinished.
+
+
+## Named-work guard: configured and positive-path checked
+
+The review-routing rule now also requires at least one Done subtask whose summary matches `Billing` and at least one whose summary matches `UAT`, using Jira text search. This supplements, rather than replaces, the all-Done, minimum-count, DEMO parent and parent-status checks above. Text matching is not a role or evidence validator.
+
+In a synthetic check, KAN-12 (UAT) and then KAN-11 (Billing) were manually moved to Done under KAN-10. The first audit run stopped after four steps; the second recorded KAN-10 transitioning to In Review. This is a positive-path check only: unrelated-subtask rejection, concurrent transitions and failure recovery were not tested. Done and In Review are queue states, not proof of retest, sponsor approval or invoice release.
