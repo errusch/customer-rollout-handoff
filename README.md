@@ -45,4 +45,4 @@ python3 tools/rollout.py --out out/rehearsal
 
 The first command checks sanitized copies of the fields. The second runs the SQL comparison and the release rules, then writes a review, row details and a proposed case for a future demonstration. Choose a fresh output folder on each run, or omit `--out` to print the review. [A saved run](evidence/replay/) is available without Python.
 
-Only the Salesforce-to-Jira creation ran in the demo systems. The Python tools run locally. They cannot send a request, sync a status or release an invoice. Branchline Field Services and its transactions are fictional. Eric Rusch created this work sample with AI assistance.
+The Salesforce-to-Jira creation and Jira review/reopen routing ran in the demo systems with synthetic data. The Python tools run locally; they cannot send a request, sync a status or release an invoice. Branchline Field Services and its transactions are fictional. Eric Rusch created this work sample with AI assistance.
