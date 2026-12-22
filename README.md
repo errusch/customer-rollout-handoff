@@ -6,9 +6,9 @@
 
 **Decision:** I recommended holding the central invoice file for all three branches while the customer lookup was corrected and the batch reconciled against the reference data. Legacy billing would continue. Moving only Appleton remained an option if Billing could prove the central and legacy queues were isolated; a clean import alone did not establish that.
 
-**Role:** I traced the discrepancies from drafts to work orders and the customer crosswalk, changed the lookup, and tested the corrected batch. I also built an asynchronous Salesforce-to-Jira handoff to carry the billing hold and UAT follow-up into named pieces of work.
+**Role:** I traced the two errors to customer IDs shared across branches, changed the lookup to require branch plus customer ID, and tested the corrected batch. I also built a separate Salesforce-to-Jira handoff for Billing and UAT follow-up.
 
-**Outcome:** The corrected import's accounts matched all 18 entries in the ticket-reference ledger. A separate retest fixture produced READY FOR REVIEW, but it did not establish a human billing retest, sponsor approval, or invoice release. The [billing review](evidence/replay/review.md) and [handoff record](docs/live-workflow-update.md) show the checks and observed demonstration.
+**Outcome:** The corrected import matched all 18 ledger accounts. A separate retest fixture returned READY FOR REVIEW, not a human billing retest, sponsor approval, or invoice release. In the handoff demo, a Salesforce case produced a Jira parent with Billing and UAT subtasks; the billing context was entered into the case manually.
 
 **Tools & skills:** Salesforce Flow · Jira Automation · Python · data reconciliation · root-cause analysis · UAT · cutover planning · cross-team handoff
 
