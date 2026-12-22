@@ -1,12 +1,22 @@
 # Branchline billing cutover
 
-**What this demonstrates:** billing data reconciliation and root-cause analysis; a Salesforce-to-Jira demo handoff; and guarded routing of UAT and billing work to human review. [Observed run and boundaries](docs/live-workflow-update.md).
+**Problem:** Branchline was moving three field-service branches to one billing system. The import balanced to $11,000, but two drafts would bill the wrong customers: local customer IDs were reused across branches.
 
-**Hold Monday's invoice file.** In this synthetic rollout, Branchline imported all 18 work orders and matched the $11,000 total. Two invoices worth $1,250 would have gone to the wrong customers.
+**Decision:** Hold the invoice batch, match on branch plus customer ID, and require ticket-level reconciliation before sponsor review.
 
-In the isolated demo, a new Salesforce case requested a Green Bay retest. Salesforce Flow sent the request to Jira Automation, which created a task. The link in **KAN-6** opened **case 00001027**. [See the two records and what the test established](evidence/README.md).
+**Role:** I traced the mismatches to signed work orders, isolated the ID collisions, changed the lookup and tested the corrected batch. I also built and tested a Salesforce-to-Jira handoff for billing and UAT follow-up.
 
-A later synthetic case created a parent with UAT and billing subtasks. When both were manually marked Done for the test, Jira moved the parent to In Review. This queues a human decision; it does not approve or release an invoice. When the UAT subtask was reopened in the test, a guarded rule returned the parent to In Progress; restoring it to Done returned the parent to review. Separately, a [manual case readback](docs/live-workflow-update.md#manual-readback-one-synthetic-case) records one handoff check; later Jira status does not sync.
+**Outcome:** The corrected retest matched all 18 drafts to the independent ticket ledger and was ready for sponsor review; no invoice was released. [See the billing retest](evidence/replay/review.md) · [See the handoff and its limits](docs/live-workflow-update.md)
+
+| Checkpoint | Drafts matching tickets | Wrong-account value | Gate |
+| --- | ---: | ---: | --- |
+| First import | 16 of 18 | $1,250 | Hold |
+| Corrected billing retest | 18 of 18 | $0 in the test batch | Ready for sponsor review |
+
+**Tools & skills:** Salesforce Flow · Jira Automation · Python · data reconciliation · root-cause analysis · UAT · cross-team handoff
+
+*Synthetic rehearsal; no production invoices or system updates.*
+
 ## Workflow at a glance
 
 | Work | Demonstrated path | Human boundary |
