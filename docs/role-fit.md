@@ -2,7 +2,7 @@
 
 The December 21, 2026 portfolio review compared four project ideas against 500 saved role descriptions across 410 employer groups. Customer rollout and cutover had the widest direct fit, with 183 roles at 171 groups. Those counts reflect judgments about duties in that selection. They do not measure hiring demand.
 
-The recurring question was how an implementation lead would know the customer could use the new system. Branchline gives the reviewer one charge to follow from a signed ticket to the release decision.
+The recurring question was how an implementation lead would know the customer could use the new system. Branchline follows one charge from a signed ticket to the release decision.
 
 | Saved role | Responsibility in the posting | Where it appears here |
 | --- | --- | --- |
@@ -14,3 +14,4 @@ The recurring question was how an implementation lead would know the customer co
 | [hh2 Cloud Services, Implementation Project Manager](https://www.hh2.com/careers/project-manager) · I023 | Obtain client sign-off and transfer responsibility directly to Support. | The [transfer procedure](runbook.md#transfer-to-support) keeps Implementation responsible until Support acknowledges coverage. |
 
 The references are from the saved `PortfolioIdeas.md` and `PortfolioFit.tsv` review. Job links are historical and may expire. AssetWatch and NiCE were partial matches for the full rollout and especially relevant to the handoff. These examples explain the project choices. No employer participated in the exercise or supplied customer data.
+The review files are not included in this repository, so the counts cannot be checked here.
