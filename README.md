@@ -1,6 +1,6 @@
 # Billing cutover: data validation and delivery handoff
 
-Branchline Field Services repairs equipment across Appleton, Madison and Green Bay. It planned to move completed work orders from legacy billing into one central queue so Billing could review draft invoices from all three branches together. The central import of 18 jobs balanced at $11,000, but two draft invoices totaling $1,250 named the wrong customers.
+Branchline Field Services repairs commercial HVAC and refrigeration equipment across Appleton, Madison and Green Bay. Its legacy field-service software prepares invoices against each branch's customer records, where customer numbers only need to be unique within that branch. Branchline planned to move invoice preparation to a central service-billing application so one regional team could see completed work across the three branches, balance workloads and review invoices consistently. Dispatch would stay in the existing system; completed work orders would be mapped to central accounts and brought into one draft-invoice queue. The first comparison contained all 18 jobs and balanced at $11,000, but two drafts totaling $1,250 named the wrong customers.
 
 I compared the draft accounts with the ticket ledger and followed the customer crosswalk. The same customer ID was used in more than one branch, so matching on ID alone could pick another branch's account.
 
