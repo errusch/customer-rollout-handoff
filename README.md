@@ -1,14 +1,18 @@
 # Billing cutover: data validation and delivery handoff
 
-Branchline Field Services repairs commercial HVAC and refrigeration equipment across Appleton, Madison and Green Bay. Its legacy field-service software prepares invoices against each branch's customer records, where customer numbers only need to be unique within that branch. Branchline planned to move invoice preparation to a central service-billing application so one regional team could see completed work across the three branches, balance workloads and review invoices consistently. Branch dispatchers would continue assigning service work in the legacy field-service software. Once a job was completed, its work order would be mapped to central customer accounts and placed in a shared draft-invoice queue for regional billing review. In the initial test import, the draft batch contained all 18 work orders and the expected $11,000 total, but two drafts totaling $1,250 were assigned to customer accounts that did not match the ticket ledger.
+Branchline Field Services repairs commercial HVAC and refrigeration equipment across Appleton, Madison and Green Bay. Its legacy field-service software prepares invoices against each branch's customer records, where customer numbers only need to be unique within that branch.
+
+In this fictional scenario, Branchline planned to move invoice preparation—not the entire service process—to a central service-billing application so one regional team could see completed work across the three branches, balance workloads and review invoices consistently. Dispatch stays in the legacy software: keeping job assignment in place lets branches continue scheduling service while the billing handoff is tested, rather than changing dispatch at the same time.
+
+The proposed cutover covers 18 completed work orders through their first invoice review. Later completions would be tracked separately; historical invoices and payment collection are outside this batch. To prepare drafts, the completed orders must be matched to central customer accounts. In the initial test import, the draft batch contained all 18 orders and the expected $11,000 total, but two drafts totaling $1,250 were assigned to accounts that did not match the ticket ledger.
 
 I compared the draft accounts with the ticket ledger and followed the customer crosswalk. The same customer ID was used in more than one branch, so matching on ID alone could pick another branch's account.
 
 I proposed requiring one match on both branch and customer ID, leaving the account blank and holding the batch when the match is missing or ambiguous. I recommended keeping all three branches on legacy billing until Billing verifies the fix. Moving Appleton alone without proving non-overlap and complete coverage could bill an order twice or miss it; the sponsor would decide whether to proceed.
 
-I implemented the branch-aware lookup locally and checked the corrected batch against the tickets. Account matches improved from 16 of 18 to 18 of 18, but the batch remained on hold without current passing retest evidence. A separate set of retest data passed the check for review.
+I implemented the branch-aware lookup locally and checked the corrected batch against the tickets. Account matches improved from 16 of 18 to 18 of 18. Without current passing retest evidence, the local decision check kept the batch on HOLD. A separate supplied retest dataset returned READY FOR REVIEW, but the check uses revision labels; Billing would still need to confirm the file and retest it before the sponsor decides.
 
-To demonstrate the handoff, I entered the billing context into a Salesforce case. Salesforce Flow sent the details to Jira, where a rule created a parent task and Billing and UAT subtasks.
+To demonstrate how the billing hold could be carried across teams, I manually entered its context into a Salesforce case. Salesforce Flow sent the case details to Jira, where a rule created a parent task and Billing and UAT subtasks.
 
 **Tools & skills:** Python · SQL/SQLite · Salesforce Flow · Jira Automation · data reconciliation · root-cause analysis · test design · cutover planning · cross-team handoff
 
