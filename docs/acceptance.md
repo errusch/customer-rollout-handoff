@@ -20,7 +20,7 @@ The fictional defect blocks central billing. The migration lead owns the correct
 
 ## Integration acceptance
 
-| Test and owner | Expected outcome | Evidence level |
+| Test and proposed role | Expected outcome | Evidence level |
 | --- | --- | --- |
 | Support saves a new synthetic `DEMO:` case. | Jira creates a task carrying the same case number and subject. The link opens the source record. | [Observed once](../evidence/README.md). |
 | An administrator runs a builder sample. | Track it separately from case creation. | KAN-5 was a deliberate sample with a placeholder link. |
@@ -31,5 +31,7 @@ The fictional defect blocks central billing. The migration lead owns the correct
 ## Reading the decision records
 
 Exactly one rule in the [decision table](../config/release.dmn) must match. Fix the account, then verify both queues, then confirm acceptance on the exact revision. The [local tests](../tests/test_project.py) include missing and ambiguous mappings, an incorrect route and stale test evidence.
+
+The proposed change-control procedure calls for a fresh check and approval if the file or scope changes. The local fixture compares a revision label and row details; it does not establish immutable file identity, a human review or an approval event. The reference fixture is independent of the import, not an independent human tester.
 
 The rollout command returns `0` when the last checkpoint is ready for human review, `1` when it remains on hold and `2` when inputs or output handling prevent a valid run. A missing file stops the run. A well-formed but incomplete retest keeps the batch on hold. A matching task cannot change those rules.
