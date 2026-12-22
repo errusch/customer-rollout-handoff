@@ -15,7 +15,6 @@
 
 **Tools & skills:** Salesforce Flow · Jira Automation · Python · data reconciliation · root-cause analysis · UAT · cross-team handoff
 
-*Synthetic rehearsal; no production invoices or system updates.*
 
 ## Workflow at a glance
 
