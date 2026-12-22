@@ -23,7 +23,7 @@ The case showed **New**. Jira showed **Idea** and **Unassigned**. Those are inde
 | KAN-5 | The HTTP callout builder sent a sample body with a placeholder link. The item was renamed `TEST PAYLOAD`. | Intentional setup activity. Exclude from delivery and failure counts. |
 | KAN-6 | Salesforce created a new case and sent its fields to Jira. | One observed creation with a working backlink. |
 
-No live retries, edits, exclusion tests or additional case submissions were part of this repository build. A single observation cannot establish duplicate prevention, latency, availability or recovery behavior.
+This original KAN-6 capture covers one creation, not retries, edits, exclusion tests or additional case submissions. Later cases and workflow checks are documented in the [workflow update](../docs/live-workflow-update.md). A single observation cannot establish duplicate prevention, latency, availability or recovery behavior.
 
 ## What can be reproduced
 
