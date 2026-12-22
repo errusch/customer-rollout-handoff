@@ -2,7 +2,7 @@
 
 Branchline Field Services repairs commercial HVAC and refrigeration equipment across Appleton, Madison and Green Bay. Its legacy field-service software prepares invoices against each branch's customer records, where customer numbers only need to be unique within that branch.
 
-In this fictional scenario, Branchline planned to move invoice preparation—not the entire service process—to a central service-billing application so one regional team could see completed work across the three branches, balance workloads and review invoices consistently. Dispatch stays in the legacy software: keeping job assignment in place lets branches continue scheduling service while the billing handoff is tested, rather than changing dispatch at the same time.
+Branchline planned to move invoice preparation—not the entire service process—to a central service-billing application so one regional team could see completed work across the three branches, balance workloads and review invoices consistently. Dispatch stays in the legacy software: keeping job assignment in place lets branches continue scheduling service while the billing handoff is tested, rather than changing dispatch at the same time.
 
 The proposed cutover covers 18 completed work orders through their first invoice review. Later completions would be tracked separately; historical invoices and payment collection are outside this batch. To prepare drafts, the completed orders must be matched to central customer accounts. In the initial test import, the draft batch contained all 18 orders and the expected $11,000 total, but two drafts totaling $1,250 were assigned to accounts that did not match the ticket ledger.
 
