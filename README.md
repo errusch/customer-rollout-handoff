@@ -1,16 +1,14 @@
 # Billing cutover: data validation and delivery handoff
 
-**Context:** Branchline Field Services is a field-service company with branches in Appleton, Madison and Green Bay. Its legacy billing system is the current route for completed work orders. The central system is intended to bring completed orders from all three branches into one billing queue. The import uses a customer crosswalk to assign each order to an account and prepare draft invoices for Billing to review. The first cutover covers completed orders through invoice review. Dispatch stays open and tracks later changes; historical invoices and payment collection are outside the batch.
+Branchline Field Services repairs equipment across Appleton, Madison and Green Bay. It planned to move completed work orders from legacy billing into one central queue so Billing could review draft invoices from all three branches together. The central import of 18 jobs balanced at $11,000, but two draft invoices totaling $1,250 named the wrong customers.
 
-**Problem:** An import of 18 completed jobs balanced at $11,000, but two draft invoices worth $1,250 named the wrong customers.
+I compared the draft accounts with the ticket ledger and followed the customer crosswalk. The same customer ID was used in more than one branch, so matching on ID alone could pick another branch's account.
 
-**My work:** I traced the errors to customer IDs reused across branches, changed the lookup to require one match on branch and customer ID, and tested the corrected batch against the ticket ledger.
+I proposed requiring one match on both branch and customer ID, leaving the account blank and holding the batch when the match is missing or ambiguous. I recommended keeping all three branches on legacy billing until Billing verifies the fix. Moving Appleton alone without proving non-overlap and complete coverage could bill an order twice or miss it; the sponsor would decide whether to proceed.
 
-**Result:** The corrected lookup matched all 18 accounts, up from 16. The batch remained on hold without current passing retest evidence. A separate set of retest data passed the check for review.
+I implemented the branch-aware lookup locally and checked the corrected batch against the tickets. Account matches improved from 16 of 18 to 18 of 18, but the batch remained on hold without current passing retest evidence. A separate set of retest data passed the check for review.
 
-**Recommendation:** I recommended holding the central invoice file for all three branches while legacy billing continues and Billing verifies the fix. Moving Appleton's six jobs separately was an option, but without proof that the two queues together would cover all 18 orders exactly once and not overlap, an order could be billed twice or missed. The sponsor would decide whether to proceed.
-
-**Handoff:** For the handoff demonstration, I entered the billing context into a Salesforce case. Salesforce Flow sent the case details to Jira, where a rule created a parent task and Billing and UAT subtasks.
+To demonstrate the handoff, I entered the billing context into a Salesforce case. Salesforce Flow sent the details to Jira, where a rule created a parent task and Billing and UAT subtasks.
 
 **Tools & skills:** Python · SQL/SQLite · Salesforce Flow · Jira Automation · data reconciliation · root-cause analysis · test design · cutover planning · cross-team handoff
 
