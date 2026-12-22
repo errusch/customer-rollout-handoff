@@ -12,11 +12,11 @@
 
 **Tools & skills:** Salesforce Flow · Jira Automation · Python · data reconciliation · root-cause analysis · UAT · cutover planning · cross-team handoff
 
-| Checkpoint | Accounts matching ledger | Model decision |
+| Requirement | Design and check | Result and responsibility |
 | --- | --- | --- |
-| First import | 16 of 18 | HOLD: two wrong recipients, $1,250 at risk |
-| Corrected import | 18 of 18 | HOLD pending current retest evidence |
-| Retest fixture | 18 of 18 | READY FOR REVIEW in the model; human retest and sponsor decision still needed |
+| Charge the right customer | Match branch plus customer ID; compare each order with the ticket ledger. | First import: 16 of 18 matched; corrected: 18 of 18. Proposed: Migration and Billing compare the batch. |
+| Hold until retest | Compare the corrected output with current acceptance evidence for every order. | Corrected batch: HOLD; retest fixture: READY FOR REVIEW. A human billing retest and sponsor decision are still needed. |
+| Carry follow-up across teams | Salesforce Flow sends a case to Jira; a rule creates a parent and Billing/UAT subtasks. | Observed in a demo; billing context was entered manually. The support and delivery handoff is proposed, not automated. |
 
 ## The risk hidden by a balanced total
 
