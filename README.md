@@ -1,6 +1,6 @@
 # Billing cutover: data validation and delivery handoff
 
-**Context:** Branchline Field Services is a field-service company with branches in Appleton, Madison and Green Bay. The company is preparing to move completed work orders from legacy billing to one central billing system.
+**Context:** Branchline Field Services is a field-service company with branches in Appleton, Madison and Green Bay. Its legacy billing system is the current route for completed work orders. The central system is intended to bring completed orders from all three branches into one billing queue. The import uses a customer crosswalk to assign each order to an account and prepare draft invoices for Billing to review. The first cutover covers completed orders through invoice review. Dispatch stays open and tracks later changes; historical invoices and payment collection are outside the batch.
 
 **Problem:** An import of 18 completed jobs balanced at $11,000, but two draft invoices worth $1,250 named the wrong customers.
 
