@@ -2,6 +2,10 @@
 
 The original isolated demo already has a working Flow and rule. Review the configuration in place. A second active rule or Flow could create another task. The configuration files are instructions for the two builders. An administrator must bind the connection and rule in each environment.
 
+The recipe below describes the original KAN-6 creation baseline. The [later workflow update](live-workflow-update.md) records added subtask, review-routing and reopen behavior; the configuration here is not a complete export of that version. The later review rule requires completed Billing and UAT-named subtasks. Rebuilding it requires an administrator to verify the live rule, field and transition details, permissions and tests in the target environment. The UAT guard, concurrency and recovery were not independently tested.
+
+The `DEMO:` subject prefix is a trigger condition, not a sanitizer. Use only disposable synthetic case content: subject and description are sent to Jira. Access, retention, ownership, monitoring and duplicate-handling arrangements must be established for any broader use; this demo does not establish them.
+
 ## Local review
 
 Use Python 3.10 or newer with SQLite support. No packages, network access or account logins are needed. Run these commands from the repository root.
