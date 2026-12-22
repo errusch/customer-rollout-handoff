@@ -8,7 +8,7 @@
 
 **Result:** The corrected lookup matched all 18 accounts, up from 16. The batch remained on hold without current passing retest evidence. A separate set of retest data passed the check for review.
 
-**Recommendation:** Hold the central invoice file for all three branches while legacy billing continues and Billing verifies the fix. A sponsor would decide whether to proceed.
+**Recommendation:** I recommended holding the central invoice file for all three branches while legacy billing continues and Billing verifies the fix. Moving Appleton's six jobs separately was an option, but without proof that the two queues together would cover all 18 orders exactly once and not overlap, an order could be billed twice or missed. The sponsor would decide whether to proceed.
 
 **Handoff:** For the handoff demonstration, I entered the billing context into a Salesforce case. Salesforce Flow sent the case details to Jira, where a rule created a parent task and Billing and UAT subtasks.
 
