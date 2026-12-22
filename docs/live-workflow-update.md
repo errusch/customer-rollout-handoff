@@ -14,15 +14,15 @@ On December 21, 2026, synthetic Case 00001028 (Madison billing crosswalk retest)
 
 The synthetic Case 00001031 carried the $11,000 reconciled total, the $1,250 wrong-customer risk and the hold recommendation from the local analysis. That context and a link to the private decision document were entered into the Case manually; the local analysis did not open the Case. After an asynchronous delay, Jira KAN-19 displayed the Case number, text and Salesforce link, with case-tagged Billing KAN-20 and UAT KAN-21 beneath it. Both subtasks were still open.
 
-The Case was High priority, but KAN-19 initially appeared Medium and unassigned. The operator set the parent to High manually. Priority and assignment are not synchronized; reconcile them during triage. This example does not establish delivery guarantees, an actual UAT retest, sponsor approval or invoice release.
+The Case was High priority, but KAN-19 initially appeared Medium and unassigned. The operator reported setting the parent to High manually; no before-and-after capture of that change is included. Priority and assignment are not synchronized; reconcile them during triage. This example does not establish delivery guarantees, an actual UAT retest, sponsor approval or invoice release.
 
 ## Operating boundaries
 
 The subtasks are work prompts, not automated release controls. They start unassigned and require a human to record evidence, retest, the hold and the sponsor decision. The demo rule applies this billing template to every `DEMO:` case, so use that prefix only for this synthetic workflow. No status is synchronized back to Salesforce; retry, duplicate prevention, monitoring and production security hardening are not implemented. The local reconciliation and release checks do not send requests or release invoices. Keep secrets and live endpoint URLs out of the repository.
 
-## Review routing: verified synthetic test
+## Review routing: KAN-7 test
 
-A second Jira automation moves a demo parent to **In Review**, not Done or released. It runs when a subtask transitions to Done, branches to its parent, and requires at least two subtasks, all subtasks Done, a parent summary containing `DEMO:`, and a parent in Idea, To Do, or In Progress.
+In the KAN-7 test, a second Jira automation moved the demo parent to **In Review**, not Done or released. That version ran when a subtask transitioned to Done, branched to its parent, and required at least two subtasks, all subtasks Done, a parent summary containing `DEMO:`, and a parent in Idea, To Do, or In Progress.
 
 For this test, KAN-9 and KAN-8 were manually marked Done as synthetic test actions, not as evidence of a real retest or decision. After the first transition, the audit showed KAN-7 did not match the related-items condition and did not transition it. After the second, the audit showed eight successful steps and explicitly recorded KAN-7 moving from Idea to In Review. A refreshed parent showed both subtasks Done and In Review.
 
@@ -38,7 +38,7 @@ The active Salesforce Flow version 2 adds a fault connector from the Jira callou
 This is a narrow exception cue, not delivery assurance: it does not retry, prevent duplicates, or detect a Jira automation failure after the webhook has been acknowledged. Before relying on it, test the fault path and owner assignment (including queue-owned cases), and add end-to-end reconciliation and monitoring.
 
 
-## Reopened work: verified synthetic test
+## Reopened work: KAN-7 test
 
 A third Jira rule returns the demo parent from In Review to In Progress when a subtask moves from Done to a non-Done status, provided the parent summary contains `DEMO:`, it has at least two subtasks, and at least one is now non-Done. It is scoped to a parent in In Review; it does not reopen a Done parent or reverse a release.
 
@@ -58,7 +58,7 @@ After the rule update, synthetic Salesforce Case 00001029 produced parent KAN-10
 
 The review-routing rule now also requires at least one Done subtask whose summary matches `Billing` and at least one whose summary matches `UAT`, using Jira text search. This supplements, rather than replaces, the all-Done, minimum-count, DEMO parent and parent-status checks above. Text matching is not a role or evidence validator.
 
-In a synthetic check, KAN-12 (UAT) and then KAN-11 (Billing) were manually moved to Done under KAN-10. The first audit run stopped after four steps; the second recorded KAN-10 transitioning to In Review. This is a positive-path check only: unrelated-subtask rejection, concurrent transitions and failure recovery were not tested. Done and In Review are queue states, not proof of retest, sponsor approval or invoice release.
+In a synthetic check, KAN-12 (UAT) and then KAN-11 (Billing) were manually moved to Done under KAN-10. The first audit run stopped after four steps; the second recorded KAN-10 transitioning to In Review. This run checked only the positive path. A later KAN-16 negative check is described below; concurrent transitions and failure recovery remain untested. Done and In Review are queue states, not proof of retest, sponsor approval or invoice release.
 
 ## Case correlation in subtask titles: verified creation
 
@@ -75,7 +75,7 @@ Two custom Case fields, Demo Jira Key and Demo Closure Summary, were added to th
 The fields are manual and not synchronized. A presence check would not verify a Jira key, evidence, actual retest, hold or sponsor decision. Before enabling the rule, resolve the edit and closure experience and test negative and positive paths in an isolated environment. Case closure is not invoice release.
 
 
-## Manual readback: one synthetic case
+## Manual readback: Case 00001030
 
 After checking Jira KAN-13 and its KAN-14 Billing and KAN-15 UAT subtasks, an internal note was saved on Salesforce Case 00001030. This is an operator-written snapshot of one creation and parent-association check, not automatic status sync. It does not establish a retest, sponsor approval or invoice release.
 
