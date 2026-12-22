@@ -1,53 +1,63 @@
 # Branchline billing cutover
 
-**Problem:** Branchline was moving three field-service branches to one billing system. The first import balanced to $11,000 across 18 completed jobs, but two draft invoices, worth $1,250, were addressed to the wrong customers. The total looked right while the customer-level data was not.
+**Context:** Branchline is a fictional field-service customer. This portfolio case models a billing cutover with fixture data and a separate Salesforce-to-Jira demonstration; the local billing checks do not create the Salesforce case or release invoices.
 
-**Decision:** I recommended holding the switch for all three branches while the team corrected the customer lookup and reconciled the entire batch against signed tickets. Moving only Appleton was an option, but a clean file alone could not prove that the central and legacy billing queues were safely separated.
+**Problem:** Branchline is moving three branches to one billing system. The first import balances to $11,000 across 18 completed jobs, but two draft invoices worth $1,250 name the wrong customers. The total looks right while the customer-level data does not.
 
-**Role:** I traced the discrepancies from draft invoices back to work orders and the customer crosswalk, identified the reused local IDs, changed the lookup, and tested the corrected batch. I also built a Salesforce-to-Jira handoff to carry the billing hold and UAT follow-up into named pieces of work.
+**Decision:** I recommended holding the central invoice file for all three branches while the customer lookup was corrected and the batch reconciled against the reference data. Legacy billing would continue. Moving only Appleton remained an option if Billing could prove the central and legacy queues were isolated; a clean import alone did not establish that.
 
-**Outcome:** The corrected import matched all 18 tickets, but remained on hold pending an independent billing retest. After that retest, the batch was ready for sponsor review. The [billing review](evidence/replay/review.md) and [handoff record](docs/live-workflow-update.md) show the checks and their results.
+**Role:** I traced the discrepancies from drafts to work orders and the customer crosswalk, changed the lookup, and tested the corrected batch. I also built an asynchronous Salesforce-to-Jira handoff to carry the billing hold and UAT follow-up into named pieces of work.
+
+**Outcome:** The corrected import's accounts matched all 18 entries in the ticket-reference ledger. A separate retest fixture produced READY FOR REVIEW, but it did not establish a human billing retest, sponsor approval, or invoice release. The [billing review](evidence/replay/review.md) and [handoff record](docs/live-workflow-update.md) show the checks and observed demonstration.
 
 **Tools & skills:** Salesforce Flow · Jira Automation · Python · data reconciliation · root-cause analysis · UAT · cutover planning · cross-team handoff
 
-| Checkpoint | Drafts matching tickets | Decision |
-| --- | ---: | --- |
-| First import | 16 of 18 | Hold: two wrong recipients, $1,250 at risk |
-| Corrected import | 18 of 18 | Hold pending billing retest |
-| Billing retest | 18 of 18 | Ready for sponsor review |
+| Checkpoint | Accounts matching ledger | Model decision |
+| --- | --- | --- |
+| First import | 16 of 18 | HOLD: two wrong recipients, $1,250 at risk |
+| Corrected import | 18 of 18 | HOLD pending current retest evidence |
+| Retest fixture | 18 of 18 | READY FOR REVIEW in the model; human retest and sponsor decision still needed |
 
 ## The risk hidden by a balanced total
 
-Branchline's cutover covered 18 completed orders from Appleton, Madison and Green Bay through the first invoice review. Dispatch could continue working; new completions would be tracked separately. Historical invoices and payment collection were outside this batch. The decision was whether the completed work could move to central billing without charging the wrong customer or losing an order between billing queues.
+The proposed cutover covers 18 completed orders from Appleton, Madison and Green Bay through the first invoice review. At 5:15 a.m. Central on the planned cutover day, the dispatch lead would save the source batch and ticket list while dispatch stays open. Later completions, edits and orders already billed would be tracked on a separate change list. Before another transfer attempt, that list would be reconciled and already-billed orders removed from the proposed transfer. Historical invoices and payment collection are outside this batch. The decision is whether completed work can move to central billing without charging the wrong customer or losing an order between queues.
 
-Comparing only the number and value of orders would not answer that question. The first import contained all 18 jobs and the expected $11,000, yet a comparison with the signed tickets exposed two wrong recipients:
+Counting orders and dollars alone would not answer that question. The first import contained all 18 jobs and the expected $11,000, yet the ticket-reference ledger exposed two wrong recipients:
 
-| Work order | Branch and local ID | First draft recipient | Signed ticket recipient | Amount |
+| Work order | Branch and local ID | First draft recipient | Expected account in ledger | Amount |
 | --- | --- | --- | --- | ---: |
 | WO-1051 | Green Bay · 1088 | Monroe Market | Fox River Studio | $405 |
 | WO-1048 | Madison · 1042 | Northline Foods | Lakeside Dental | $845 |
 
-For WO-1051, Green Bay's signed ticket identified Fox River Studio, but the import found Madison's customer 1088 first and selected Monroe Market. The same kind of collision affected customer 1042. Reordering the customer file would only move the mistake to the other branch; the ID was not unique across branches.
+For WO-1051, the ledger expects Fox River Studio, but the import found Madison's customer 1088 first and selected Monroe Market. The same kind of collision affected customer 1042. Reordering the customer file would only move the mistake to the other branch; the ID was not unique across branches.
 
 ## From mismatch to a testable fix
 
-I compared the drafts with the independent ticket list, traced the two failures to the [customer crosswalk](data/crosswalk.csv), and changed the lookup to require a single match on **branch and customer ID**. Missing or ambiguous matches must stop the process rather than silently choosing a customer. This turned the diagnosis into a specific rule that could be checked for every order, not just the two visible failures.
+I compared the drafts with the [ticket-reference ledger](data/tickets.csv), which pairs work-order IDs with expected accounts, and traced the two failures to the [customer crosswalk](data/crosswalk.csv). I changed the [lookup](tools/rollout.py) to require a single match on **branch and customer ID**. In the local replay, a missing or ambiguous mapping leaves the imported account empty and the batch on HOLD rather than choosing a default; the diagnostic report can still finish. The [tests](tests/test_project.py) also exercise wrong routing, stale acceptance and a missing ticket. They demonstrate local behavior, not a production release control.
 
-The corrected import produced 18 matches, including both failed orders and the 16 previously correct controls. It remained on HOLD pending a separate billing retest against the signed ticket list. The saved retest recorded 18 of 18 matches and a READY FOR REVIEW result: the batch qualified for sponsor review, not automatic approval. The [saved review](evidence/replay/review.md) retains the first-import failures and corrected results side by side.
+The corrected import's accounts matched the ticket-reference ledger for all 18 orders, including both failures and the 16 controls. Membership and routing are checked separately. The local decision check holds the batch without current passing retest evidence for every order. In the saved retest, a separate supplied fixture compares the corrected output with 18 v2 acceptance rows on order ID, branch, value and account, producing READY FOR REVIEW. This exercises an acceptance-evidence gate; it is not a human billing retest or sponsor decision. The check uses revision labels, not an immutable file identity or recorded approval. The [saved review](evidence/replay/review.md) retains the first-import failures and corrected results side by side.
 
 ## The cutover choice
 
-Delaying all three branches kept the 18 jobs in one legacy billing queue while the fix was checked. A split cutover would move Appleton's six jobs, worth $4,050, and leave the other 12 jobs, worth $6,950, on legacy billing. Before using that option, Billing would need to prove that the two queues had no orders in common, covered all 18 exactly once, and could route independently. A clean Appleton import did not establish those conditions.
+My recommended all-branch hold would block the central invoice file while legacy billing continues and the fix is checked. A split could move Appleton's six jobs, worth $4,050, and leave the other 12, worth $6,950, on legacy billing. The saved decision record finds the proposed queue allocation consistent and holds Appleton awaiting retest; that does not prove operational isolation. Billing would still need to show that the queues have no orders in common, cover all 18 exactly once and can route independently. I favored the hold without that proof. This is a proposed operating procedure: no billing connector actually blocks or releases a file. Recovery distinguishes posted, unposted and uncertain invoices, restoring legacy routing only for confirmed unposted orders.
 
-I set out the decision and checkpoints for Dispatch, Migration, Billing and the customer sponsor: preserve the source batch and ticket list, compare the full import, present exceptions and options, then record the exact file and scope approved. Without approval the branches stay on legacy billing. See [Monday's decision](docs/cutover.md) for the options, responsibilities and timing.
+I set out proposed checkpoints for Dispatch, Migration, Billing and the customer sponsor: preserve the source batch and ticket list, compare the full import, present exceptions and options, then record the exact file and scope approved. A changed file or branch selection requires a fresh check and approval. That is a manual decision, not an automated binding of approval to a file. Without approval, the plan keeps the branches on legacy billing. See [Monday's decision](docs/cutover.md) for responsibilities and timing.
 
 ## Carrying the exception across teams
 
-A billing hold also needs a follow-up path. I built a Salesforce Flow that sends the number, subject, description and record link of a new case with the configured DEMO: prefix to a Jira webhook. Jira creates a parent task with separate Billing and UAT subtasks: one prompts the hold and sponsor decision; the other asks for the imported account to be compared with the signed ticket and for evidence of the result.
+A billing hold also needs a follow-up path. I built an asynchronous Salesforce Flow that sends the number, subject, description and record link of a newly created case whose subject starts with `DEMO:` to a Jira webhook. A Jira rule creates a parent task and Billing and UAT subtasks: one prompts the hold and sponsor decision, the other the account comparison and evidence.
 
-In the observed handoff, the Jira parent received the case context and both subtasks. I tested a review rule that requires at least two subtasks and moves the parent to **In Review** when all subtasks are complete; reopening a subtask can return the parent to **In Progress**. The status is a prompt for review, not a substitute for the billing evidence or sponsor decision.
+In one observed run, Case 00001031 carried the $11,000 total, $1,250 risk and hold recommendation from the local analysis. That context and a decision-document link were entered into the case manually; the local script did not open it. After a delay, Jira KAN-19 contained the case context, with KAN-20 and KAN-21 beneath it. Both subtasks were open.
 
-The test also exposed a practical handoff gap: a High-priority Salesforce case initially created a Medium, unassigned Jira task. The operator corrected the priority manually. Priority and assignment do not carry across automatically, and Jira status is not synchronized back to Salesforce. Support must verify the Jira disposition and update the case. The [workflow record](docs/live-workflow-update.md) includes the observed runs and operating boundaries.
+The later [review rule](docs/live-workflow-update.md) moves the parent to **In Review** when it has at least two subtasks, all are Done, and completed subtask summaries match Billing and UAT. KAN-10 exercised the named-work positive path; two unrelated completed subtasks did not move KAN-16 to review. In KAN-7, reopening a subtask returned the In Review parent to **In Progress**; the rule does not apply to a Done parent. These checks route work; the labels do not prove the work or acceptance occurred. The UAT guard was not tested independently, and concurrency and failure recovery remain untested.
+
+The [workflow log](docs/live-workflow-update.md) records a handoff gap for KAN-19: a High-priority Salesforce case initially created a Medium, unassigned Jira task, and the operator corrected the priority manually. The snapshot has no before-and-after capture of that incident. Priority and assignment do not carry across automatically, and Jira status is not synchronized back to Salesforce.
+
+The proposed [runbook](docs/runbook.md) has Support verify the case number, subject, requested action and record link against Jira, ask the delivery owner to acknowledge the work, and update the Salesforce case manually. The delivery lead assigns and tracks the Jira work. If delivery is uncertain, Support and the administrators investigate before retrying; an accepted request alone does not prove an item was created. The [setup](docs/setup.md) directs administrators to keep credentials and the webhook URL in a managed connection, not in cases or the repository. Automated retry, duplicate prevention, monitoring and production security hardening are not implemented. The [workflow record](docs/live-workflow-update.md) shows the observed runs and boundaries.
+
+The `DEMO:` prefix selects cases; it does not sanitize free text. The Salesforce fault task is configured but unexercised and would not catch every downstream Jira failure. The local handoff comparison uses sanitized reconstructions and an invented URL: it checks supplied text, not delivery or backlink navigation. The setup and configuration describe baseline parent creation; the later rules are documented but not packaged as a complete portable configuration.
+
+The handoff evolved across distinct runs: Case 00001027 / KAN-6 was the original Green Bay request shown below; 00001028 / KAN-7 tested subtasks and review/reopen; 00001029 / KAN-10 tested expanded prompts and named work; 00001030 / KAN-13 added case-tagged subtasks and a manual readback; and 00001031 / KAN-19 carried the billing context described above. The KAN-13 readback records a creation and parent-association check, not a completed UAT retest or sponsor approval. The separate closure-control prototype is inactive and untested.
 
 ![Jira parent showing the Green Bay retest request](evidence/jira-header.png)
 
@@ -56,7 +66,7 @@ The test also exposed a practical handoff gap: a High-priority Salesforce case i
 | Start here | What to check |
 | --- | --- |
 | [Saved billing review](evidence/replay/review.md) | See the generated hold/review decisions and two wrong-account rows. |
-| [Three-minute walkthrough](docs/demo.md) | Trace WO-1051 from Dispatch through the retest request. |
+| [Three-minute walkthrough](docs/demo.md) | Trace WO-1051 from the ticket fixture to a retest request. |
 | [Monday's decision](docs/cutover.md) | Compare delaying all three branches with moving Appleton's six jobs separately. |
 | [Architecture](docs/architecture.md) and [setup](docs/setup.md) | Follow the actual creation path. Inspect the Flow inputs and Jira field templates. |
 | [Acceptance tests](docs/acceptance.md) | See what keeps a corrected file on hold and what to do when a Jira match is missing. |
