@@ -4,6 +4,8 @@
 
 Branchline Field Services is a fictional customer. Its planned cutover is Monday, June 8, 2026, at 6:00 AM Central. The [Salesforce and Jira demonstration](../evidence/README.md) took place separately on December 21.
 
+The legacy routing and central-file block are operating instructions in the scenario; no connector here blocks or releases a file. The amounts are fictional exposure, not savings achieved.
+
 | Work order | Signed ticket | Draft invoice | At risk |
 | --- | --- | --- | ---: |
 | WO-1048, Madison | Lakeside Dental | Northline Foods | $845 |
