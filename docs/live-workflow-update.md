@@ -2,6 +2,19 @@
 
 In the isolated Branchline demo, a new Salesforce Case whose subject starts with `DEMO:` triggers the active asynchronous Flow. It sends the case number, subject, description and record link to the Jira incoming-webhook rule. The rule creates a parent Task, then branches to the most recently created work item and creates two subtasks: billing hold and sponsor decision; and UAT comparison of the imported account against the signed ticket. The UAT subtask asks for evidence and pass/fail, with billing held until retest and approval.
 
+## Run index
+
+These are separate synthetic checks, not a single end-to-end release. Each link leads to the observation and its limits.
+
+| Case / Jira | Configuration or check | Evidence |
+| --- | --- | --- |
+| 00001027 / KAN-6 | Original case-triggered creation baseline | [Original capture](../evidence/README.md) |
+| 00001028 / KAN-7, KAN-8, KAN-9 | Subtask creation, count-based review routing and reopen test | [Observed run](#observed-run), [routing](#review-routing-kan-7-test), [reopen](#reopened-work-kan-7-test) |
+| 00001029 / KAN-10, KAN-11, KAN-12 | Updated prompts and named-work guard positive path | [Prompts](#actionable-subtask-prompts-verified-creation), [guard](#named-work-guard-configured-and-positive-path-checked) |
+| 00001030 / KAN-13, KAN-14, KAN-15 | Case number in subtask titles and manual readback | [Correlation](#case-correlation-in-subtask-titles-verified-creation), [readback](#manual-readback-case-00001030) |
+| KAN-16, KAN-17, KAN-18 | Unrelated-work negative check of the later routing rule | [Negative check](#review-routing-unrelated-work-negative-check) |
+| 00001031 / KAN-19, KAN-20, KAN-21 | Business context entered manually, then case-tagged task creation | [Business-context handoff](#business-context-handoff) |
+
 ## Observed run
 
 On December 21, 2026, synthetic Case 00001028 (Madison billing crosswalk retest) created Jira KAN-7. Its description included the synthetic case text and Salesforce record link. The Jira audit reported success for all five steps; KAN-7 displayed KAN-8 (billing decision) and KAN-9 (UAT comparison) as its subtasks. The asynchronous handoff completed after a short delay.
